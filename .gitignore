@@ -3,9 +3,6 @@ CLAUDE.md
 claude/
 .claude/
 
-# Informe de título
-*.pdf
-
 # Variables de entorno
 .env
 .env.*
@@ -16,3 +13,10 @@ docs/
 # Credenciales locales (NUNCA subir)
 cred.md
 data.md
+
+# Avatares de usuario (se generan en runtime, no se versionan)
+backend/storage/
+
+# Servidor WireGuard local para pruebas (no versionar)
+wg-local.sh
+.wg-local/

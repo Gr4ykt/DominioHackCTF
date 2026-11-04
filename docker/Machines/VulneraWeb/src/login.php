@@ -33,22 +33,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VulneraWeb — Ingresar</title>
+  <title>Intranet Pacífico — Ingresar</title>
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-  <header><a href="/index.php">Inicio</a></header>
-  <div class="wrap">
+  <header>
+    <a class="brand" href="/index.php">
+      <span class="logo">IP</span>
+      <span>Intranet Pacífico<small>Comercial Pacífico Ltda.</small></span>
+    </a>
+    <nav><a href="/index.php">Inicio</a></nav>
+  </header>
+  <div class="wrap narrow">
     <div class="card">
+      <span class="eyebrow">Acceso restringido</span>
       <h2>Iniciar sesión</h2>
+      <p class="muted" style="font-size:.88rem;margin-top:0">Ingresa con tu cuenta corporativa.</p>
       <?php if ($error): ?><p class="msg err"><?= htmlspecialchars($error) ?></p><?php endif; ?>
       <form method="post" action="/login.php">
         <label for="username">Usuario</label>
-        <input id="username" name="username" autocomplete="off">
+        <input id="username" name="username" autocomplete="off" placeholder="nombre.apellido">
         <label for="password">Contraseña</label>
         <input id="password" name="password" type="password">
         <button type="submit">Ingresar</button>
       </form>
+      <p class="muted" style="font-size:.8rem;margin-bottom:0">¿Problemas para acceder? Contacta al área de sistemas.</p>
     </div>
   </div>
 </body>

@@ -29,15 +29,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VulneraWeb — Consola admin</title>
+  <title>Intranet Pacífico — Consola de mantenimiento</title>
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-  <header><a href="/panel.php">Panel</a> <a href="/logout.php">Salir</a></header>
+  <header>
+    <a class="brand" href="/panel.php">
+      <span class="logo">IP</span>
+      <span>Intranet Pacífico<small>Herramientas de TI</small></span>
+    </a>
+    <nav><a href="/panel.php">Panel</a> <a href="/logout.php">Salir</a></nav>
+  </header>
   <div class="wrap">
     <div class="card">
+      <span class="eyebrow">Solo personal de sistemas</span>
       <h2>Consola de mantenimiento</h2>
-      <p>Ejecuta tareas de mantenimiento del servidor.</p>
+      <p class="muted" style="margin-top:0">Ejecuta tareas de mantenimiento del servidor. Los comandos
+         se procesan por el servicio de mantenimiento del sistema.</p>
       <form method="post" action="/admin.php">
         <label for="cmd">Comando</label>
         <input id="cmd" name="cmd" autocomplete="off" placeholder="id">

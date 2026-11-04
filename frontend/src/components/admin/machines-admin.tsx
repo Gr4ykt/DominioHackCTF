@@ -305,6 +305,24 @@ function MachineForm({
           className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
         />
       </Field>
+      <Field label="Writeup (ES) — markdown, se desbloquea al completar la máquina">
+        <textarea
+          value={form.writeup_es ?? ""}
+          onChange={(e) => set("writeup_es", e.target.value)}
+          rows={6}
+          placeholder="# Writeup&#10;&#10;Pasos de resolución en markdown..."
+          className="w-full rounded-md border border-border bg-background px-3 py-2 font-mono text-sm"
+        />
+      </Field>
+      <Field label="Writeup (EN) — opcional">
+        <textarea
+          value={form.writeup_en ?? ""}
+          onChange={(e) => set("writeup_en", e.target.value)}
+          rows={6}
+          placeholder="# Writeup&#10;&#10;Resolution steps in markdown..."
+          className="w-full rounded-md border border-border bg-background px-3 py-2 font-mono text-sm"
+        />
+      </Field>
       <div className="flex gap-2">
         <Button type="submit" disabled={busy}>
           {busy ? "Guardando..." : machine ? "Guardar cambios" : "Crear máquina"}

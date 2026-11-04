@@ -8,6 +8,7 @@ import {
 import type { User } from '../generated/prisma/client.js';
 import type { Role } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { AvatarService } from './avatar.service.js';
 import type { UpdateUserDto } from './dto/update-user.dto.js';
 
 interface Requester {
@@ -17,7 +18,10 @@ interface Requester {
 
 @Injectable()
 export class UsersService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly avatarService: AvatarService,
+  ) {}
 
   /** Ranking global por puntos (público). */
   async leaderboard(page = 1, limit = 20) {
@@ -86,9 +90,48 @@ export class UsersService {
     }
     const user = await this.prisma.user.update({
       where: { id },
-      data: { username: dto.username, avatarUrl: dto.avatar_url },
+      data: { username: dto.username },
     });
     return this.publicProfile(user.id);
+  }
+
+  /**
+   * Guarda el avatar propio (o el de otro, si es admin). Recibe el buffer crudo;
+   * AvatarService lo valida y re-encodea. En BD se guarda la ruta del endpoint
+   * que lo sirve, con un `?v=` para invalidar la caché al reemplazarlo.
+   */
+  async setAvatar(id: string, buffer: Buffer | undefined, requester: Requester) {
+    this.assertSelfOrAdmin(id, requester);
+    if (!buffer?.length) {
+      throw new BadRequestException('No se recibió ninguna imagen');
+    }
+    const exists = await this.prisma.user.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!exists) throw new NotFoundException('Usuario no encontrado');
+    await this.avatarService.processAndSave(id, buffer);
+    await this.prisma.user.update({
+      where: { id },
+      data: { avatarUrl: `/users/${id}/avatar?v=${Date.now()}` },
+    });
+    return this.publicProfile(id);
+  }
+
+  /** Quita el avatar propio (o el de otro, si es admin). */
+  async removeAvatar(id: string, requester: Requester) {
+    this.assertSelfOrAdmin(id, requester);
+    const exists = await this.prisma.user.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!exists) throw new NotFoundException('Usuario no encontrado');
+    await this.avatarService.remove(id);
+    await this.prisma.user.update({
+      where: { id },
+      data: { avatarUrl: null },
+    });
+    return this.publicProfile(id);
   }
 
   /** Progreso: máquinas y módulos del usuario. */

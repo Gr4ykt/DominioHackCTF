@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 
 import { buttonVariants } from "@/components/ui/button"
+import { Markdown } from "@/components/ui/markdown"
 import { getApiErrorMessage, machines } from "@/lib/api"
 
 export function WriteupView({ slug }: { slug: string }) {
@@ -39,10 +40,9 @@ export function WriteupView({ slug }: { slug: string }) {
   if (content === null) {
     return <p className="text-sm text-muted-foreground">Cargando writeup...</p>
   }
-  // Markdown en crudo (dentro de <pre>) por ahora; render enriquecido es mejora futura.
   return (
-    <pre className="max-w-2xl overflow-x-auto rounded-lg border border-border bg-card p-5 text-sm whitespace-pre-wrap">
-      {content}
-    </pre>
+    <div className="rounded-lg border border-border bg-card p-6">
+      <Markdown>{content}</Markdown>
+    </div>
   )
 }

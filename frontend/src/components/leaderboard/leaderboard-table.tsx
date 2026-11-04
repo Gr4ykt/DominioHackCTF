@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { Trophy } from "lucide-react"
 
 import { useSession } from "@/components/dashboard/session-provider"
+import { UserAvatar } from "@/components/ui/user-avatar"
 import { getApiErrorMessage, users, type LeaderboardItem } from "@/lib/api"
 import { cn } from "cn"
 
@@ -66,8 +67,19 @@ export function LeaderboardTable() {
                   </span>
                 </td>
                 <td className="px-4 py-2">
-                  {it.username}
-                  {isMe ? <span className="text-muted-foreground"> (tú)</span> : null}
+                  <span className="flex items-center gap-2">
+                    <UserAvatar
+                      username={it.username}
+                      avatarUrl={it.avatar_url}
+                      className="size-7"
+                    />
+                    <span>
+                      {it.username}
+                      {isMe ? (
+                        <span className="text-muted-foreground"> (tú)</span>
+                      ) : null}
+                    </span>
+                  </span>
                 </td>
                 <td className="px-4 py-2 text-right tabular-nums">{it.total_points}</td>
               </tr>

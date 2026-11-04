@@ -258,7 +258,6 @@ export type UserProgress = {
 
 export type UpdateProfilePayload = {
   username?: string
-  avatar_url?: string
 }
 
 export type PublicProfile = {

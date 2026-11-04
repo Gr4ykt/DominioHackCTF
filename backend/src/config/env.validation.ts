@@ -69,6 +69,11 @@ const envSchema = z
     // Límites por contenedor (no se aplican en el host dev con --ignore-cgroups).
     LAB_MEMORY_MB: z.coerce.number().int().min(64).max(8192).default(512),
     LAB_CPUS: z.coerce.number().min(0.1).max(8).default(0.5),
+
+    // Carpeta en disco donde se guardan los avatares ya procesados (<userId>.webp).
+    // Relativa al cwd del backend; se crea al arrancar. En prod queda en el disco
+    // de la instancia del backend.
+    AVATAR_STORAGE_DIR: z.string().default('./storage/avatars'),
   })
   .superRefine((env, ctx) => {
     // En modo 'cli' el .conf debe llevar la clave pública real del servidor.

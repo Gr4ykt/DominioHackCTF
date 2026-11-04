@@ -16,6 +16,15 @@ function resolveApiUrl(): string {
 
 export const API_URL = resolveApiUrl()
 
+// Construye la URL absoluta de un recurso servido por la API (p. ej. el avatar,
+// que se guarda como ruta relativa "/users/<id>/avatar?v=..."). Una URL http(s)
+// completa (valores antiguos) se devuelve tal cual.
+export function mediaUrl(path: string | null | undefined): string | null {
+  if (!path) return null
+  if (/^https?:\/\//i.test(path)) return path
+  return `${API_URL}${path}`
+}
+
 const REFRESH_PATH = "/auth/refresh"
 // Rutas donde un 401 es una respuesta legítima y no una sesión vencida.
 const NO_REFRESH_PATHS = [REFRESH_PATH, "/auth/login", "/auth/register"]

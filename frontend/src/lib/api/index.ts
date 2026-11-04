@@ -1,4 +1,4 @@
-export { api, getApiErrorMessage } from "./main"
+export { api, getApiErrorMessage, mediaUrl } from "./main"
 export { auth } from "./endpoints/auth"
 export { vpn } from "./endpoints/vpn"
 export { machines } from "./endpoints/machines"

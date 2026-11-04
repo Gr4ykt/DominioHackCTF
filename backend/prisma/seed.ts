@@ -35,23 +35,6 @@ const MACHINES = [
       { type: 'root', value: 'DHCTF{vuln3r4web_r00t_pwn3d}', points: 20 },
     ],
   },
-  {
-    slug: 'juice-shop',
-    name: 'OWASP Juice Shop',
-    description:
-      'Aplicación web deliberadamente vulnerable. Máquina de prueba del entorno de desarrollo.',
-    difficulty: 'easy',
-    points: 30,
-    dockerImage: 'bkimminich/juice-shop:latest',
-    dockerInternalPort: 3000,
-    category: 'web',
-    writeupEs: '# Juice Shop\n\nWriteup de ejemplo (desarrollo).',
-    writeupEn: '# Juice Shop\n\nSample writeup (development).',
-    flags: [
-      { type: 'user', value: 'DHCTF{dev_user_flag}', points: 10 },
-      { type: 'root', value: 'DHCTF{dev_root_flag}', points: 20 },
-    ],
-  },
 ] as const;
 
 async function main() {

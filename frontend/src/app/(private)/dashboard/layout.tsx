@@ -1,3 +1,4 @@
+import { MobileNotice } from "@/components/dashboard/mobile-notice"
 import { SessionProvider } from "@/components/dashboard/session-provider"
 import { DashboardSidebar } from "@/components/dashboard/sidebar"
 import { DashboardTopbar } from "@/components/dashboard/topbar"
@@ -13,7 +14,14 @@ export default function DashboardLayout({
         <DashboardSidebar />
         <div className="flex min-w-0 flex-1 flex-col">
           <DashboardTopbar />
-          <main className="flex-1 p-4 md:p-6">{children}</main>
+          <main className="flex-1 px-4 py-6 md:px-6">
+            {/* Contenedor centrado con ancho máximo: cómodo en pantallas anchas,
+                sin pegarse a la izquierda ni ocupar el 100%. */}
+            <div className="mx-auto w-full max-w-5xl">
+              <MobileNotice />
+              {children}
+            </div>
+          </main>
         </div>
       </div>
     </SessionProvider>

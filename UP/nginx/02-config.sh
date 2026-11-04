@@ -25,6 +25,10 @@ server {
     listen 80;
     server_name $DOMAIN;
 
+    # Subida de avatares: el default de nginx es 1 MB y daría 413. El backend
+    # acepta hasta 4 MB (multer); dejamos un pelo de margen.
+    client_max_body_size 5m;
+
     add_header X-Content-Type-Options nosniff;
     add_header X-Frame-Options SAMEORIGIN;
 

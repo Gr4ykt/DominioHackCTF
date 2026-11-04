@@ -21,4 +21,20 @@ export const users = {
   updateProfile(id: string, payload: UpdateProfilePayload) {
     return api.patch<PublicProfile>(`/users/${id}`, payload).then((r) => r.data)
   },
+  // Sube el avatar como multipart. El Content-Type se deja en undefined para que
+  // el navegador ponga el boundary correcto del multipart/form-data.
+  uploadAvatar(id: string, file: File) {
+    const form = new FormData()
+    form.append("file", file)
+    return api
+      .post<PublicProfile>(`/users/${id}/avatar`, form, {
+        headers: { "Content-Type": undefined },
+      })
+      .then((r) => r.data)
+  },
+  removeAvatar(id: string) {
+    return api
+      .delete<PublicProfile>(`/users/${id}/avatar`)
+      .then((r) => r.data)
+  },
 }
