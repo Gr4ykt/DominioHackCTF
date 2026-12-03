@@ -20,3 +20,12 @@ backend/storage/
 # Servidor WireGuard local para pruebas (no versionar)
 wg-local.sh
 .wg-local/
+
+# Material de presentación de título (informes, PPT, KPIs) — privado
+presentacion/
+
+# Carpeta de entendimiento personal de la arquitectura — privado
+entendimiento/
+
+# Tracker de tareas interno (planificación con Claude)
+to-do.md
