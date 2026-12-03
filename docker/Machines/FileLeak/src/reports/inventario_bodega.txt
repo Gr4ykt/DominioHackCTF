@@ -1,0 +1,8 @@
+DocuAndes — Inventario bodega central
+=====================================
+
+Listado resumido de existencias (documento de ejemplo del laboratorio).
+
+SKU-1001  Cajas estándar      3.420 u
+SKU-1002  Pallets             612 u
+SKU-1003  Film protector      88 rollos

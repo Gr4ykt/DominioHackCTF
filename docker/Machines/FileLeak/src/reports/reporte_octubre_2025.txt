@@ -1,0 +1,9 @@
+DocuAndes — Reporte operativo Octubre 2025
+===========================================
+
+Resumen mensual de la operación. Documento de ejemplo del repositorio de
+reportes. (Contenido ficticio para el laboratorio.)
+
+- Despachos completados: 1.284
+- Incidencias registradas: 37
+- Cumplimiento SLA: 96,4%

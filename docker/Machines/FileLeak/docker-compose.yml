@@ -1,0 +1,20 @@
+# FileLeak — ejecución en un solo paso (dev/pruebas de la máquina).
+#
+#   docker compose up --build        (construye y levanta)
+#   docker compose down              (detiene y elimina)
+#
+# ADVERTENCIA: imagen DELIBERADAMENTE vulnerable. El puerto se publica solo en
+# 127.0.0.1 (nunca exponer a la red). En el motor de labs la máquina NO usa este
+# compose: se lanza por contenedor efímero y se llega por VPN, no por puerto.
+name: fileleak
+
+services:
+  fileleak:
+    build: .
+    image: fileleak:latest
+    container_name: fileleak
+    # gVisor, igual que en el motor. Si el host no tiene runsc, comentar esta línea.
+    runtime: runsc
+    ports:
+      - "127.0.0.1:8082:3000"
+    restart: unless-stopped

@@ -1,0 +1,14 @@
+{
+  "name": "fileleak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Máquina vulnerable FileLeak (Path Traversal + LFI->SSTI->RCE) — DominioHackCTF",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

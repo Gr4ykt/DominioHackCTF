@@ -1,0 +1,9 @@
+<h3>Notas internas — Área de sistemas</h3>
+<ul>
+  <li>Migración del repositorio documental en curso.</li>
+  <li>El visor de plantillas (<code>/templates/preview</code>) renderiza con EJS;
+      recordar deshabilitar el guardado de notas de prueba (<code>/notes</code>)
+      antes del cierre.</li>
+  <li>El worker de mantenimiento sigue procesando los scripts de la carpeta
+      <code>tasks/</code> como servicio del sistema. — TI</li>
+</ul>

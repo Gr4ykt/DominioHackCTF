@@ -1,0 +1,4 @@
+<h3>Bienvenido al visor interno de plantillas</h3>
+<p>Esta herramienta carga las plantillas de correo y notas internas del área
+administrativa. Selecciona una plantilla con el parámetro <code>?name=</code>.</p>
+<p>Plantillas disponibles: <code>bienvenida</code>, <code>notas-internas</code>.</p>
