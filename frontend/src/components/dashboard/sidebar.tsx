@@ -45,7 +45,7 @@ export function DashboardSidebar() {
   const isAdmin = user?.role === "admin" || user?.role === "superuser"
 
   return (
-    <aside className="flex shrink-0 flex-col border-b border-sidebar-border bg-sidebar text-sidebar-foreground md:w-60 md:border-r md:border-b-0">
+    <aside className="flex shrink-0 flex-col border-b border-sidebar-border bg-sidebar text-sidebar-foreground md:w-64 md:border-r md:border-b-0">
       <Link
         href="/dashboard"
         className="flex h-16 items-center gap-2 px-4 text-lg font-bold"

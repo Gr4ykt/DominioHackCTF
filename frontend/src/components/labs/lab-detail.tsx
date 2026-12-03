@@ -87,14 +87,28 @@ export function LabDetail({ slug }: { slug: string }) {
     return () => clearInterval(t)
   }, [expiresAt])
 
-  // Sondea el estado mientras el lab está vivo.
+  // En los últimos 30 s (o ya en 00:00) sondeamos más seguido para reflejar el
+  // cierre del lab apenas el backend lo destruye, sin quedarnos pegados en 00:00.
+  const nearExpiry = isLive && secondsLeft !== null && secondsLeft <= 30
+
+  // Sondea el estado mientras el lab está vivo (más rápido al expirar).
   useEffect(() => {
     if (!isLive) return
-    const t = setInterval(() => {
-      labs.status().then(setLab).catch(() => undefined)
-    }, 15000)
+    const t = setInterval(
+      () => {
+        labs.status().then(setLab).catch(() => undefined)
+      },
+      nearExpiry ? 4000 : 15000,
+    )
     return () => clearInterval(t)
-  }, [isLive])
+  }, [isLive, nearExpiry])
+
+  // Al llegar el reloj a 0, re-sondea de inmediato (no esperar al intervalo).
+  useEffect(() => {
+    if (isLive && secondsLeft === 0) {
+      labs.status().then(setLab).catch(() => undefined)
+    }
+  }, [isLive, secondsLeft])
 
   async function handleStart() {
     if (!machine) return
@@ -230,10 +244,16 @@ export function LabDetail({ slug }: { slug: string }) {
               <p className="text-xs text-muted-foreground">Tiempo restante</p>
               <p className="flex items-center gap-1 font-mono font-medium">
                 <Clock className="size-4" />
-                {formatTime(secondsLeft)}
-                {lab?.status === "expiring" ? (
-                  <span className="text-xs text-yellow-500">(por expirar)</span>
-                ) : null}
+                {secondsLeft === 0 ? (
+                  <span className="text-yellow-500">Expirando…</span>
+                ) : (
+                  <>
+                    {formatTime(secondsLeft)}
+                    {lab?.status === "expiring" ? (
+                      <span className="text-xs text-yellow-500">(por expirar)</span>
+                    ) : null}
+                  </>
+                )}
               </p>
             </div>
           </div>
