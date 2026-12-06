@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Hola, {{ user['display_name'] or user['username'] }}</h1>
+  <p class="muted">
+    Rol actual:
+    {% if user['is_admin'] %}<span class="badge admin">Administrador</span>
+    {% else %}<span class="badge user">Usuario estándar</span>{% endif %}
+  </p>
+  <p class="muted">Portal interno de ScriptNest. El panel de administración permite ejecutar
+     scripts de mantenimiento; está restringido a administradores.</p>
+  <p><a class="link" href="{{ url_for('profile') }}">Editar perfil</a>
+     &nbsp;·&nbsp;
+     <a class="link" href="{{ url_for('admin') }}">Panel de administración</a></p>
+</div>
+{% endblock %}

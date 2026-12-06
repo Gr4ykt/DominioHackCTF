@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Iniciar sesión</h1>
+  <form method="post">
+    <label for="username">Usuario</label>
+    <input id="username" name="username" autocomplete="username" autofocus>
+    <label for="password">Contraseña</label>
+    <input id="password" name="password" type="password" autocomplete="current-password">
+    <button type="submit">Entrar</button>
+  </form>
+  <p class="muted" style="margin-top:14px">¿Sin cuenta? <a class="link" href="{{ url_for('register') }}">Regístrate</a>.</p>
+</div>
+{% endblock %}

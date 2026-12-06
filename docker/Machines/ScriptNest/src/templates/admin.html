@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Panel de administración</h1>
+  <p class="muted">Ejecutor de scripts de mantenimiento. Evalúa una expresión Python
+     en un entorno restringido (sandbox).</p>
+  <form method="post" action="{{ url_for('admin_run') }}">
+    <label for="code">Expresión Python</label>
+    <textarea id="code" name="code" spellcheck="false" placeholder="1 + 1">{{ code }}</textarea>
+    <button type="submit">Ejecutar</button>
+  </form>
+  {% if result is not none %}
+    <h2 style="margin-top:20px">Resultado</h2>
+    <pre>{{ result }}</pre>
+  {% endif %}
+</div>
+{% endblock %}

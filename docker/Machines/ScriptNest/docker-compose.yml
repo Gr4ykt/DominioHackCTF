@@ -1,0 +1,10 @@
+# Ejecución local de ScriptNest bajo gVisor (runsc), solo en loopback.
+# Un paso: docker compose up --build  → http://127.0.0.1:8083
+services:
+  scriptnest:
+    build: .
+    image: scriptnest:latest
+    container_name: scriptnest
+    runtime: runsc
+    ports:
+      - "127.0.0.1:8083:5000"
