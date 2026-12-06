@@ -2,6 +2,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import cookieParser from 'cookie-parser';
+import helmet from 'helmet';
 import { AppModule } from './app.module.js';
 import type { Env } from './config/env.validation.js';
 
@@ -10,6 +11,9 @@ async function bootstrap() {
   const config = app.get<ConfigService<Env, true>>(ConfigService);
 
   app.setGlobalPrefix('v1');
+  // Cabeceras de seguridad. La API no sirve HTML; CORP se fija en 'cross-origin'
+  // para que el frontend (otro origen) pueda consumir las respuestas.
+  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   app.use(cookieParser());
   app.useGlobalPipes(
     new ValidationPipe({

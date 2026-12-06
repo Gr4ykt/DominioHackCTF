@@ -12,6 +12,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import type { Env } from '../config/env.validation.js';
 import { AuthService, AuthSession, PublicUser } from './auth.service.js';
@@ -49,6 +50,10 @@ export class AuthController {
     };
   }
 
+  // Rate-limit anti-fuerza-bruta / anti-spam de cuentas: 5 intentos por minuto
+  // por IP en registro y login.
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post('register')
   async register(
     @Body() dto: RegisterDto,
@@ -57,6 +62,8 @@ export class AuthController {
     return this.respond(res, await this.authService.register(dto));
   }
 
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post('login')
   @HttpCode(HttpStatus.OK)
   async login(
