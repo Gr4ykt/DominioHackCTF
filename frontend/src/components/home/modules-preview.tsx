@@ -6,31 +6,24 @@ import { cn } from "@/lib/utils"
 
 const modules = [
   {
-    slug: "sqli",
-    title: "SQL Injection",
+    slug: "sqli-intro",
+    title: "Introducción a SQL Injection",
     description:
-      "Explota fallos de validación en consultas SQL para extraer o manipular datos de una base de datos.",
+      "Fundamentos de inyección SQL: cómo una consulta mal construida permite leer o alterar la base de datos, y cómo detectarla.",
     image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800&q=80",
   },
   {
-    slug: "xss",
-    title: "Cross-Site Scripting",
+    slug: "enum-ctf",
+    title: "Enumeración en CTF",
     description:
-      "Inyecta scripts en páginas confiables para comprometer sesiones y datos de otros usuarios.",
+      "Metodología de reconocimiento: mapear servicios, puertos y pistas para encontrar el camino de entrada en una máquina.",
     image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80",
   },
   {
-    slug: "lfi",
-    title: "Local File Inclusion",
+    slug: "enum-linux",
+    title: "Enumeración básica en Linux",
     description:
-      "Accede a archivos sensibles del servidor abusando de rutas mal validadas en la aplicación.",
-    image: "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=800&q=80",
-  },
-  {
-    slug: "privesc",
-    title: "Privilege Escalation",
-    description:
-      "Encuentra configuraciones débiles o binarios mal permisados para escalar de usuario a root.",
+      "Qué revisar al conseguir una shell: usuarios, permisos, binarios y configuraciones que abren la puerta a escalar privilegios.",
     image: "https://images.unsplash.com/photo-1550439062-609e1531270e?w=800&q=80",
   },
 ]
@@ -46,13 +39,13 @@ export function ModulesPreview() {
               Módulos de aprendizaje
             </h2>
             <p className="mt-3 max-w-xl text-muted-foreground sm:text-lg">
-              Categorías de vulnerabilidad con teoría progresiva y preguntas
-              de validación. Esta es solo una muestra.
+              Teoría progresiva con preguntas de validación. Estos son los
+              módulos disponibles hoy; sumamos más periódicamente.
             </p>
           </div>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {modules.map((mod) => (
             <div
               key={mod.slug}

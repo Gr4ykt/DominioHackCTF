@@ -11,30 +11,30 @@ const difficultyStyles = {
 
 const labs = [
   {
-    slug: "vulnera-web",
+    slug: "vulneraweb",
     name: "VulneraWeb",
     difficulty: "Easy" as const,
-    tags: ["SQLi", "Broken Auth"],
+    tags: ["SQLi", "LFI", "RCE"],
     description:
-      "Una aplicación de gestión con un login vulnerable a inyección SQL. Ideal para dar el primer paso.",
+      "Un panel administrativo legacy: inyección SQL en el login, lectura de archivos (LFI) y escalada hasta root. El primer paso ideal.",
     image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80",
   },
   {
     slug: "fileleak",
     name: "FileLeak",
-    difficulty: "Easy" as const,
-    tags: ["LFI", "Path Traversal"],
+    difficulty: "Medium" as const,
+    tags: ["Path Traversal", "SSTI", "RCE"],
     description:
-      "Un servidor de archivos mal configurado expone rutas sensibles con validación insuficiente.",
+      "Un gestor documental con descargas inseguras: path traversal para leer el sistema, plantillas inyectables (SSTI) y shell hasta root.",
     image: "https://images.unsplash.com/photo-1516110833967-0b5716ca1387?w=800&q=80",
   },
   {
-    slug: "shadowadmin",
-    name: "ShadowAdmin",
+    slug: "scriptnest",
+    name: "ScriptNest",
     difficulty: "Medium" as const,
-    tags: ["Priv Esc", "Misconfig"],
+    tags: ["Access Control", "Python RCE", "Capabilities"],
     description:
-      "Compromete el panel inicial y escala privilegios explotando un binario mal permisado.",
+      "Un portal interno en Python: rompe el control de acceso para volverte admin, escapa de un sandbox de scripts y escala a root por capabilities.",
     image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80",
   },
 ]
@@ -50,7 +50,8 @@ export function LabsPreview() {
           </h2>
           <p className="mt-3 max-w-xl text-muted-foreground sm:text-lg">
             Máquinas vulnerables desplegadas bajo demanda, con dificultad
-            progresiva. Estas son algunas de ejemplo.
+            progresiva. Estas son las disponibles hoy; sumamos más
+            periódicamente.
           </p>
         </div>
 
