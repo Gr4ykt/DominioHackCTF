@@ -45,7 +45,7 @@ const actions: {
     label: "Módulos",
     desc: "Teoría y preguntas por categoría.",
     icon: BookOpen,
-    color: "text-sky-400 bg-sky-400/10",
+    color: "text-sky-500 bg-sky-500/10",
   },
   {
     href: "/dashboard/vpn",
@@ -223,7 +223,7 @@ export function DashboardHome() {
           icon={BookOpen}
           label="Módulos completados"
           value={`${modulesDone}/${modulesTotal}`}
-          accent="text-sky-400 bg-sky-400/10"
+          accent="text-sky-500 bg-sky-500/10"
         />
       </div>
 

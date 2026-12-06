@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { CheckCircle2, Trophy } from "lucide-react"
+import Link from "next/link"
+import { ArrowLeft, CheckCircle2, Trophy } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -64,7 +65,14 @@ export function ModuleView({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="max-w-3xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-6">
+      <Link
+        href="/dashboard/modules"
+        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" />
+        Volver a módulos
+      </Link>
       <div className="flex flex-wrap items-center gap-3">
         <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
           {mod.category}

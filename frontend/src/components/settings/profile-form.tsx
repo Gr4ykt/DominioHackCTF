@@ -15,7 +15,9 @@ const MAX_BYTES = 4 * 1024 * 1024
 export function ProfileForm() {
   const { user, refreshUser } = useSession()
   if (!user) return <p className="text-sm text-muted-foreground">Cargando...</p>
-  return <ProfileFormInner key={user.id} user={user} refreshUser={refreshUser} />
+  return (
+    <ProfileFormInner key={user.id} user={user} refreshUser={refreshUser} />
+  )
 }
 
 function ProfileFormInner({
@@ -26,9 +28,13 @@ function ProfileFormInner({
   refreshUser: () => Promise<void>
 }) {
   return (
-    <div className="max-w-md space-y-8">
-      <AvatarSection user={user} refreshUser={refreshUser} />
-      <UsernameSection user={user} refreshUser={refreshUser} />
+    <div className="grid items-start gap-6 lg:grid-cols-2">
+      <section className="rounded-xl border border-border bg-card p-6">
+        <AvatarSection user={user} refreshUser={refreshUser} />
+      </section>
+      <section className="rounded-xl border border-border bg-card p-6">
+        <UsernameSection user={user} refreshUser={refreshUser} />
+      </section>
     </div>
   )
 }
@@ -233,7 +239,9 @@ function UsernameSection({
           {error}
         </p>
       ) : null}
-      {ok ? <p className="text-sm text-green-500">Perfil actualizado.</p> : null}
+      {ok ? (
+        <p className="text-sm text-green-500">Perfil actualizado.</p>
+      ) : null}
 
       <Button type="submit" disabled={saving || !dirty}>
         {saving ? "Guardando..." : "Guardar cambios"}

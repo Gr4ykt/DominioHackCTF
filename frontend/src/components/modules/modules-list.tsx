@@ -46,10 +46,10 @@ export function ModulesList() {
   const done = items.filter((m) => m.is_complete).length
 
   return (
-    <div className="space-y-5">
+    <div className="mx-auto max-w-5xl space-y-5">
       {/* Franja resumen */}
       <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-sky-400/10 text-sky-400">
+        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-sky-500/10 text-sky-500">
           <GraduationCap className="size-5" />
         </span>
         <div className="flex-1">
@@ -58,7 +58,7 @@ export function ModulesList() {
             {done} de {items.length} módulos completados
           </p>
         </div>
-        <p className="font-mono text-2xl font-bold text-sky-400">
+        <p className="font-mono text-2xl font-bold text-sky-500">
           {items.length ? Math.round((done / items.length) * 100) : 0}%
         </p>
       </div>
@@ -78,7 +78,7 @@ export function ModulesList() {
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex size-9 items-center justify-center rounded-lg bg-sky-400/10 text-sky-400">
+                  <span className="inline-flex size-9 items-center justify-center rounded-lg bg-sky-500/10 text-sky-500">
                     <BookOpen className="size-5" />
                   </span>
                   <div>
@@ -103,7 +103,7 @@ export function ModulesList() {
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-accent">
                   <div
                     className={`h-full rounded-full transition-all ${
-                      m.is_complete ? "bg-emerald-500" : "bg-sky-400"
+                      m.is_complete ? "bg-emerald-500" : "bg-sky-500"
                     }`}
                     style={{ width: `${pct}%` }}
                   />

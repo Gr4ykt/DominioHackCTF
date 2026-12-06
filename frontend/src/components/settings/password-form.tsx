@@ -25,7 +25,10 @@ export function PasswordForm() {
     }
     setSaving(true)
     try {
-      await auth.changePassword({ current_password: current, new_password: next })
+      await auth.changePassword({
+        current_password: current,
+        new_password: next,
+      })
       setOk(true)
       setCurrent("")
       setNext("")
@@ -38,7 +41,10 @@ export function PasswordForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="max-w-md space-y-4">
+    <form
+      onSubmit={onSubmit}
+      className="max-w-xl space-y-5 rounded-xl border border-border bg-card p-6"
+    >
       <div className="space-y-2">
         <Label htmlFor="current">Contraseña actual</Label>
         <Input
@@ -80,7 +86,11 @@ export function PasswordForm() {
         />
       </div>
 
-      {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+      {error ? (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
       {ok ? (
         <p className="text-sm text-green-500">
           Contraseña actualizada. Las demás sesiones se cerraron.
