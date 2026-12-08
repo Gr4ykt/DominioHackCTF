@@ -10,7 +10,7 @@ export default function TermsPage() {
         Términos y Condiciones
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        Última actualización: 29 de septiembre de 2026
+        Última actualización: 7 de diciembre de 2026
       </p>
 
       <div className="mt-10 space-y-10 text-muted-foreground [&_h2]:text-foreground [&_h2]:font-semibold [&_h2]:text-xl [&_h2]:mb-3 [&_p]:leading-relaxed [&_li]:leading-relaxed">
@@ -46,8 +46,8 @@ export default function TermsPage() {
           <ul className="list-disc space-y-2 pl-5">
             <li>
               Para acceder a los módulos y laboratorios es necesario crear
-              una cuenta, proporcionando un correo electrónico válido y una
-              contraseña.
+              una cuenta, ya sea con un correo electrónico válido y una
+              contraseña, o mediante tu cuenta de Google.
             </li>
             <li>
               Eres responsable de mantener la confidencialidad de tus
@@ -69,8 +69,12 @@ export default function TermsPage() {
           <h2>4. Uso permitido de los laboratorios</h2>
           <p>
             Los laboratorios son entornos aislados y efímeros, desplegados
-            exclusivamente para fines de aprendizaje. Al utilizar la
-            Plataforma, te comprometes a:
+            exclusivamente para fines de aprendizaje. Al crear tu cuenta, la
+            Plataforma te otorga autorización para realizar pruebas de
+            intrusión{" "}
+            <strong className="text-foreground">únicamente</strong> sobre las
+            máquinas vulnerables que ella despliega para ti, dentro del alcance
+            definido para cada una. Al utilizar la Plataforma, te comprometes a:
           </p>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>
@@ -109,8 +113,11 @@ export default function TermsPage() {
             El incumplimiento de este punto se considera una infracción
             grave y puede derivar en la suspensión inmediata de la cuenta,
             sin perjuicio de las acciones legales que correspondan según la
-            legislación chilena aplicable, incluyendo la Ley N.º 19.223 sobre
-            delitos informáticos.
+            legislación chilena aplicable, incluyendo la{" "}
+            <strong className="text-foreground">
+              Ley N.º 21.459, que establece normas sobre delitos informáticos
+            </strong>
+            .
           </p>
         </section>
 
